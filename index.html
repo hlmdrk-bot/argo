@@ -12,7 +12,7 @@
 <style>
 :root{
   --night:#061a3f; --deep:#0a2d6b; --blue:#1d5fc4; --sky:#5c9be6; --mist:#a9cbf5;
-  --page:#c6dbf7; --card:#e1edfc; --line:#a9c6ec; --ink:#0b1f44; --muted:#5a6d8e;
+  --page:#c6dbf7; --card:#d2e3f9; --line:#a9c6ec; --ink:#0b1f44; --muted:#5a6d8e;
   --glass:rgba(255,255,255,.08); --glass-b:rgba(255,255,255,.16);
   --serif:"Instrument Serif",Georgia,serif; --sans:"Inter Variable",Inter,system-ui,sans-serif;
 }
@@ -618,7 +618,7 @@ size();addEventListener('resize',size);new IntersectionObserver(([e])=>vis=e.isI
   const pr=1+Math.sin(t*.05)*.06;const g=cx.createRadialGradient(X-10,Y-12,4,X,Y,46*pr);g.addColorStop(0,'#a9cbf5');g.addColorStop(.55,'#1d5fc4');g.addColorStop(1,'#0a2d6b');
   cx.shadowColor='rgba(29,95,196,.6)';cx.shadowBlur=40;cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,42*pr,0,7);cx.fill();cx.shadowBlur=0;
   cx.fillStyle='#fff';cx.font='600 11px Inter, system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Datasyum',X,Y);
-  for(const [n,x,y] of pos){cx.fillStyle='#edf5ff';cx.strokeStyle='#c3d8f3';cx.beginPath();cx.arc(x,y,16,0,7);cx.fill();cx.stroke();cx.fillStyle='#0a2d6b';cx.font='600 10px Inter, system-ui';cx.fillText(n,x,y)}
+  for(const [n,x,y] of pos){cx.fillStyle='#d2e3f9';cx.strokeStyle='#a9c6ec';cx.beginPath();cx.arc(x,y,16,0,7);cx.fill();cx.stroke();cx.fillStyle='#0a2d6b';cx.font='600 10px Inter, system-ui';cx.fillText(n,x,y)}
 })();
 }
 
