@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Datasyum — la mémoire commune de toutes vos IA</title>
+<title>Datasyum — one shared memory for all your AIs</title>
 <style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
-<meta name="description" content="Datasyum rassemble la mémoire de ChatGPT, Claude, Gemini, Mistral et des autres IA dans un seul endroit, sous votre contrôle.">
+<meta name="description" content="Datasyum brings the memory of ChatGPT, Claude, Gemini, Mistral and other AIs into one place, under your control.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
@@ -271,6 +271,22 @@ footer{position:relative;overflow:hidden;color:#fff;background:linear-gradient(1
 .f-word{background:none}
 @media (prefers-reduced-motion:reduce){.mani .mw{opacity:1}.f-word span{opacity:1;transform:none}.split .w>span{filter:none}}
 
+/* bouton CA (adresse du contrat) */
+.nav-r{display:flex;align-items:center;gap:10px}
+.ca{position:relative;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 14px 0 6px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:500 14px var(--sans);cursor:pointer;backdrop-filter:blur(8px);overflow:hidden;transition:background .25s,transform .25s,border-color .25s}
+.ca::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#a9cbf5 80%,#fff 85%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:caspin 3.5s linear infinite;pointer-events:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes caspin{to{--a:360deg}}
+.ca:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.ca:focus-visible{outline:2px solid #a9cbf5;outline-offset:2px}
+.ca-tag{display:grid;place-items:center;height:32px;padding:0 10px;border-radius:8px;background:linear-gradient(135deg,#5c9be6,#1d5fc4);font-weight:700;font-size:12.5px;letter-spacing:.06em;box-shadow:0 0 14px rgba(92,155,230,.55)}
+.ca-addr{font-variant-numeric:tabular-nums;opacity:.92;white-space:nowrap}
+.ca-ic{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.8;opacity:.8;transition:transform .3s}
+.ca:hover .ca-ic{transform:scale(1.15)}
+.ca-tip{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#5c9be6,#1d5fc4);font-weight:600;font-size:13.5px;transform:translateY(100%);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.ca.done .ca-tip{transform:none}
+@media (max-width:700px){.ca-addr{display:none}.nav-in .btn-ghost{display:none}.ca{padding-right:12px}}
+
 /* effet souris sur toute la page */
 .spot{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:40;background:radial-gradient(circle,rgba(92,155,230,.28),rgba(92,155,230,.10) 35%,transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
 #fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:98}
@@ -301,28 +317,31 @@ footer{position:relative;overflow:hidden;color:#fff;background:linear-gradient(1
 </head>
 <body>
 
-<div class="prog" id="prog"></div><div class="spot" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas><div class="cur" aria-hidden="true"><b>Voir</b></div><div class="cur-dot" aria-hidden="true"></div>
+<div class="prog" id="prog"></div><div class="spot" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas><div class="cur" aria-hidden="true"><b>View</b></div><div class="cur-dot" aria-hidden="true"></div>
 <nav id="nav"><div class="wrap nav-in">
   <a href="#" class="logo" aria-label="Datasyum">
     <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="5" fill="#fff"/><circle cx="16" cy="16" r="11" stroke="#fff" stroke-opacity=".55"/><circle cx="16" cy="16" r="15" stroke="#fff" stroke-opacity=".25"/><circle cx="27" cy="16" r="2" fill="#8dbaf0"/><circle cx="7" cy="9" r="1.6" fill="#8dbaf0"/></svg>
     Datasyum
   </a>
   <div class="links">
-    <a href="#vitesse">Fonctionnement</a><a href="#connecteurs">Connecteurs</a><a href="#securite">Sécurité</a><a href="#espaces">Espaces</a><a href="#etapes">Démarrer</a>
+    <a href="#vitesse">How it works</a><a href="#connecteurs">Connectors</a><a href="#securite">Security</a><a href="#espaces">Spaces</a><a href="#etapes">Get started</a>
   </div>
-  <a class="btn btn-ghost" href="#rejoindre">Rejoindre la bêta</a>
+  <div class="nav-r">
+    <button class="ca" id="ca" type="button" aria-label="Copy the contract address"><span class="ca-tag">CA</span><span class="ca-addr" id="caAddr">Coming soon</span><svg class="ca-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span class="ca-tip" id="caTip">Copied!</span></button>
+    <a class="btn btn-ghost" href="#rejoindre">Join the beta</a>
+  </div>
 </div></nav>
 
 <header class="hero">
   <i class="blob" style="width:420px;height:420px;left:-120px;top:42%;background:#8dbaf0"></i><i class="blob" style="width:520px;height:520px;right:-160px;top:55%;background:#cfe2fa;animation-duration:24s"></i>
   <canvas class="net" id="net" aria-hidden="true"></canvas>
   <div class="wrap hero-c">
-    <span class="pill">La couche mémoire commune de toutes vos IA</span>
-    <h1 class="split">Une mémoire.<em>Toutes vos IA.</em></h1>
-    <p class="lead">ChatGPT, Claude, Gemini, Mistral, Copilot… Chaque assistant retient une partie de vous. Datasyum réunit ces mémoires dans un seul endroit et donne le bon contexte à l'IA que vous utilisez.</p>
+    <span class="pill">The shared memory layer for all your AIs</span>
+    <h1 class="split">One memory.<em>All your AIs.</em></h1>
+    <p class="lead">ChatGPT, Claude, Gemini, Mistral, Copilot… Each assistant remembers a piece of you. Datasyum brings those memories together in one place and gives the right context to whichever AI you're using.</p>
     <div class="ctas">
-      <a class="btn btn-light mag" href="#rejoindre">Commencer gratuitement →</a>
-      <a class="btn btn-dark mag" href="#rejoindre"><span>Ajouter à Chrome<small>Extension gratuite</small></span></a>
+      <a class="btn btn-light mag" href="#rejoindre">Start for free →</a>
+      <a class="btn btn-dark mag" href="#rejoindre"><span>Add to Chrome<small>Free extension</small></span></a>
     </div>
   </div>
 
@@ -330,138 +349,138 @@ footer{position:relative;overflow:hidden;color:#fff;background:linear-gradient(1
     <div class="dash">
       <div class="col">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="k">Mémoire unifiée</span>
-          <div class="toggle"><span>Par IA</span><span class="on">Tout</span></div>
+          <span class="k">Unified memory</span>
+          <div class="toggle"><span>By AI</span><span class="on">All</span></div>
         </div>
-        <div class="big"><span data-odo="12847">12 847</span> <span style="font-size:30px">souvenirs</span></div>
-        <span class="chip"><i></i>Synchronisé · chiffré sur votre appareil</span>
+        <div class="big"><span data-odo="12847">12 847</span> <span style="font-size:30px">memories</span></div>
+        <span class="chip"><i></i>Synced · encrypted on your device</span>
         <ul class="src">
-          <li><div class="av">GP</div><div><b>ChatGPT</b><small>Préférences, projets</small></div><div class="r"><span data-odo="4210">4 210</span><small>+38 aujourd'hui</small></div></li>
-          <li><div class="av">CL</div><div><b>Claude</b><small>Code, rédaction</small></div><div class="r"><span data-odo="3905">3 905</span><small>+52 aujourd'hui</small></div></li>
-          <li><div class="av">GE</div><div><b>Gemini</b><small>Agenda, recherches</small></div><div class="r"><span data-odo="2380">2 380</span><small>+17 aujourd'hui</small></div></li>
-          <li><div class="av">MI</div><div><b>Mistral</b><small>Notes, idées</small></div><div class="r"><span data-odo="1352">1 352</span><small>+9 aujourd'hui</small></div></li>
+          <li><div class="av">GP</div><div><b>ChatGPT</b><small>Preferences, projects</small></div><div class="r"><span data-odo="4210">4 210</span><small>+38 today</small></div></li>
+          <li><div class="av">CL</div><div><b>Claude</b><small>Code, writing</small></div><div class="r"><span data-odo="3905">3 905</span><small>+52 today</small></div></li>
+          <li><div class="av">GE</div><div><b>Gemini</b><small>Calendar, research</small></div><div class="r"><span data-odo="2380">2 380</span><small>+17 today</small></div></li>
+          <li><div class="av">MI</div><div><b>Mistral</b><small>Notes, ideas</small></div><div class="r"><span data-odo="1352">1 352</span><small>+9 today</small></div></li>
         </ul>
       </div>
       <div class="col">
         <div class="chart-h">
-          <span class="k">Compte de démo · données d'exemple</span>
-          <div class="toggle" id="rng"><span>1J</span><span class="on">1S</span><span>1M</span></div>
+          <span class="k">Demo account · sample data</span>
+          <div class="toggle" id="rng"><span>1D</span><span class="on">1W</span><span>1M</span></div>
         </div>
         <svg class="chart" id="chart" viewBox="0 0 640 250" preserveAspectRatio="none"></svg>
         <div class="legend">
-          <span style="--c:#fff">ChatGPT 33 %</span><span style="--c:#8dbaf0">Claude 30 %</span><span style="--c:#5c9be6">Gemini 19 %</span><span style="--c:#2f6fc4">Mistral 11 %</span><span style="--c:#6e86ad">Autres 7 %</span>
+          <span style="--c:#fff">ChatGPT 33%</span><span style="--c:#8dbaf0">Claude 30%</span><span style="--c:#5c9be6">Gemini 19%</span><span style="--c:#2f6fc4">Mistral 11%</span><span style="--c:#6e86ad">Others 7%</span>
         </div>
         <div class="feed" id="feed">
-          <div><span>Préférence de ton importée depuis ChatGPT</span><span>2 min</span></div>
-          <div><span>Projet « boutique » relié entre Claude et Gemini</span><span>14 min</span></div>
-          <div><span>Doublon fusionné · 3 souvenirs → 1</span><span>1 h</span></div>
+          <div><span>Tone preference imported from ChatGPT</span><span>2 min</span></div>
+          <div><span>“Store” project linked between Claude and Gemini</span><span>14 min</span></div>
+          <div><span>Duplicate merged · 3 memories → 1</span><span>1 h</span></div>
         </div>
       </div>
     </div>
   </div>
 </header>
-<section class="mani" id="mani"><div class="mani-in wrap"><p id="mtext">ChatGPT connaît vos projets. Claude connaît votre style. Gemini connaît votre agenda. Mistral garde vos idées. Aucun ne connaît tout de vous. <em>Datasyum, si.</em></p></div></section>
+<section class="mani" id="mani"><div class="mani-in wrap"><p id="mtext">ChatGPT knows your projects. Claude knows your style. Gemini knows your schedule. Mistral keeps your ideas. None of them knows all of you. <em>Datasyum does.</em></p></div></section>
 
 <main>
 <section class="s" id="vitesse"><div class="wrap">
-  <span class="tag">Vitesse</span>
-  <h2>Le contexte arrive <em>avant</em> la question.</h2>
-  <p class="sub">Vous ouvrez une nouvelle conversation, peu importe l'IA. Datasyum a déjà préparé ce qu'elle doit savoir de vous, et vous n'avez plus jamais à vous répéter.</p>
+  <span class="tag">Speed</span>
+  <h2>The context arrives <em>before</em> the question.</h2>
+  <p class="sub">Open a new conversation with any AI. Datasyum has already prepared what it needs to know about you, so you never have to repeat yourself again.</p>
   <div class="grid2">
     <div class="card dark reveal">
-      <span class="eyebrow">Injection instantanée</span>
-      <h3>Préparé en arrière-plan</h3>
-      <p>Le tri et l'indexation se font pendant que vous travaillez. Au moment d'écrire, tout est prêt.</p>
+      <span class="eyebrow">Instant injection</span>
+      <h3>Prepared in the background</h3>
+      <p>Sorting and indexing happen while you work. By the time you type, everything is ready.</p>
       <div class="steps" id="steps">
-        <div><b>1</b>Capturer</div><div><b>2</b>Trier</div><div><b>3</b>Relier</div><div><b>4</b>Injecter</div><div><b>5</b>Répondre</div>
+        <div><b>1</b>Capture</div><div><b>2</b>Sort</div><div><b>3</b>Link</div><div><b>4</b>Inject</div><div><b>5</b>Answer</div>
       </div>
       <div class="bar"><i id="bar"></i></div>
-      <div class="timer"><span id="tm">0,00</span><small> s</small></div>
-      <p style="margin-top:8px">Du message au contexte chargé : environ 0,2 s (objectif).</p>
+      <div class="timer"><span id="tm">0.00</span><small> s</small></div>
+      <p style="margin-top:8px">From message to loaded context: about 0.2 s (target).</p>
     </div>
     <div class="card reveal" id="connecteurs">
-      <span class="eyebrow">Un seul coffre</span>
-      <h3>Pour toutes les IA que vous utilisez</h3>
-      <div class="stat">1 <span style="font-size:48px">coffre</span></div>
-      <p>ChatGPT, Claude, Gemini, Mistral, Perplexity et Copilot écrivent dans la même mémoire. Une info apprise ici sert partout.</p>
+      <span class="eyebrow">One vault</span>
+      <h3>For every AI you use</h3>
+      <div class="stat">1 <span style="font-size:48px">vault</span></div>
+      <p>ChatGPT, Claude, Gemini, Mistral, Perplexity and Copilot all write to the same memory. Something learned here works everywhere.</p>
       <div class="orbit"><canvas id="vault" aria-hidden="true"></canvas></div>
     </div>
   </div>
   <div class="card reveal" style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap">
-    <div><span class="eyebrow">L'extension est le coffre</span><h3>Vos souvenirs restent sur votre appareil</h3><p>Le site affiche seulement l'interface. Les clés et les données ne quittent pas l'extension, sauf si vous le décidez.</p></div>
-    <div style="display:flex;gap:12px;align-items:center;font-family:var(--serif);font-style:italic;font-size:26px;color:var(--deep)">Extension Chrome <span style="color:var(--sky)">+</span> Votre appareil</div>
+    <div><span class="eyebrow">The extension is the vault</span><h3>Your memories stay on your device</h3><p>The website only shows the interface. Keys and data never leave the extension unless you decide so.</p></div>
+    <div style="display:flex;gap:12px;align-items:center;font-family:var(--serif);font-style:italic;font-size:26px;color:var(--deep)">Chrome extension <span style="color:var(--sky)">+</span> Your device</div>
   </div>
 </div></section>
 
 <section class="s" id="securite"><div class="wrap">
-  <span class="tag">Confidentialité</span>
-  <h2>Votre mémoire vous <em>appartient.</em></h2>
-  <p class="sub">Rassembler toutes ses données au même endroit n'a de sens que si cet endroit est sûr. Datasyum est conçu pour que personne d'autre que vous ne puisse lire vos souvenirs.</p>
+  <span class="tag">Privacy</span>
+  <h2>Your memory <em>belongs to you.</em></h2>
+  <p class="sub">Putting all your data in one place only makes sense if that place is safe. Datasyum is built so that nobody but you can read your memories.</p>
   <div class="grid4">
-    <div class="card reveal"><span class="eyebrow">Protégé</span><h3>Chiffré de bout en bout</h3><p>Chaque souvenir est chiffré sur votre appareil avant toute synchronisation. Nos serveurs ne voient que du bruit.</p></div>
-    <div class="card reveal"><span class="eyebrow">Contrôlé</span><h3>Vous choisissez ce qui sort</h3><p>Pour chaque IA, vous décidez des thèmes qu'elle peut lire : le travail oui, la santé non.</p></div>
-    <div class="card reveal"><span class="eyebrow">Réversible</span><h3>Effacement en un clic</h3><p>Supprimez un souvenir, une source entière ou tout votre coffre. L'effacement est immédiat et définitif.</p></div>
-    <div class="card reveal"><span class="eyebrow">Transparent</span><h3>Aucune revente</h3><p>Pas de publicité, pas de revente de données. Le modèle économique, c'est l'abonnement, point.</p></div>
+    <div class="card reveal"><span class="eyebrow">Protected</span><h3>End-to-end encrypted</h3><p>Every memory is encrypted on your device before any sync. Our servers only see noise.</p></div>
+    <div class="card reveal"><span class="eyebrow">Controlled</span><h3>You choose what goes out</h3><p>For each AI, you choose which topics it can read: work yes, health no.</p></div>
+    <div class="card reveal"><span class="eyebrow">Reversible</span><h3>One-click erase</h3><p>Delete one memory, a whole source or your entire vault. Deletion is instant and permanent.</p></div>
+    <div class="card reveal"><span class="eyebrow">Transparent</span><h3>No resale</h3><p>No ads, no data resale. The business model is the subscription, period.</p></div>
   </div>
   <div class="road reveal">
-    <div><span class="eyebrow">Feuille de route</span><h3 style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;margin-top:10px">Ce qui est prêt, et ce qui arrive</h3></div>
+    <div><span class="eyebrow">Roadmap</span><h3 style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;margin-top:10px">What is ready, and what is next</h3></div>
     <ol id="road"><i class="road-fill"></i>
-      <li class="done"><span class="st">Fait</span><b>Import des mémoires</b><p>Récupération de la mémoire et de l'historique depuis ChatGPT, Claude et Gemini.</p></li>
-      <li class="now"><span class="st">En cours</span><b>Fusion intelligente</b><p>Détection des doublons et des contradictions entre IA, pour garder une seule version à jour de chaque info.</p></li>
-      <li><span class="st">Prévu</span><b>Injection automatique</b><p>Le bon contexte ajouté tout seul au début de chaque conversation, quelle que soit l'IA.</p></li>
-      <li><span class="st">Prévu</span><b>Mémoire d'équipe</b><p>Un coffre partagé pour une équipe, avec des droits par personne et par projet.</p></li>
+      <li class="done"><span class="st">Done</span><b>Memory import</b><p>Pull memory and history from ChatGPT, Claude and Gemini.</p></li>
+      <li class="now"><span class="st">In progress</span><b>Smart merge</b><p>Detect duplicates and contradictions across AIs to keep one up-to-date version of every fact.</p></li>
+      <li><span class="st">Planned</span><b>Automatic injection</b><p>The right context added automatically at the start of every conversation, whatever the AI.</p></li>
+      <li><span class="st">Planned</span><b>Team memory</b><p>A shared vault for a team, with permissions per person and per project.</p></li>
     </ol>
   </div>
 </div></section>
 
 <section class="s" id="espaces"><div class="wrap">
-  <span class="tag">Trois espaces</span>
-  <h2>Chercher, organiser <em>et agir.</em> Depuis la même mémoire.</h2>
-  <p class="sub">Trois espaces dans l'application, branchés sur le même coffre.</p>
+  <span class="tag">Three spaces</span>
+  <h2>Search, organise <em>and act.</em> From the same memory.</h2>
+  <p class="sub">Three spaces in the app, all plugged into the same vault.</p>
   <div class="grid3">
-    <a class="card space reveal" href="#rejoindre"><span class="arr">→</span><div><span class="eyebrow">Recherche</span><h3>Retrouvez tout ce que vous avez dit à une IA</h3><p>Une seule barre de recherche pour toutes vos conversations, toutes plateformes confondues.</p></div><div class="kv"><span>Sources</span><span>Toutes vos IA</span><span>Résultats</span><span>&lt; 1 s</span></div></a>
-    <a class="card space dark reveal" href="#rejoindre"><span class="arr">→</span><div><span class="eyebrow">Profils</span><h3>Un contexte par projet</h3><p>Travail, perso, boutique, études : chaque profil donne aux IA uniquement ce qui sert.</p></div><div class="kv"><span>Profils</span><span>Illimités</span><span>Partage</span><span>Au choix</span></div></a>
-    <a class="card space reveal" href="#rejoindre"><span class="arr">→</span><div><span class="eyebrow">Agents</span><h3>Des agents qui vous connaissent déjà</h3><p>Branchez vos agents sur Datasyum via l'API : ils démarrent avec tout le contexte utile.</p></div><div class="kv"><span>Accès</span><span>API + MCP</span><span>Clés</span><span>Les vôtres</span></div></a>
+    <a class="card space reveal" href="#rejoindre"><span class="arr">→</span><div><span class="eyebrow">Search</span><h3>Find anything you ever told an AI</h3><p>One search bar for all your conversations, across every platform.</p></div><div class="kv"><span>Sources</span><span>All your AIs</span><span>Results</span><span>&lt; 1 s</span></div></a>
+    <a class="card space dark reveal" href="#rejoindre"><span class="arr">→</span><div><span class="eyebrow">Profiles</span><h3>One context per project</h3><p>Work, personal, store, studies: each profile gives AIs only what they need.</p></div><div class="kv"><span>Profiles</span><span>Unlimited</span><span>Sharing</span><span>Your choice</span></div></a>
+    <a class="card space reveal" href="#rejoindre"><span class="arr">→</span><div><span class="eyebrow">Agents</span><h3>Agents that already know you</h3><p>Connect your agents to Datasyum through the API: they start with all the useful context.</p></div><div class="kv"><span>Access</span><span>API + MCP</span><span>Keys</span><span>Yours</span></div></a>
   </div>
 </div></section>
 
 <section class="s how" id="etapes"><div class="wrap">
-  <span class="tag">Comment ça marche</span>
-  <h2>Quatre étapes. <em>Une seule mémoire.</em></h2>
+  <span class="tag">How it works</span>
+  <h2>Four steps. <em>One memory.</em></h2>
   <div class="grid4 chain">
-    <div class="card reveal"><span class="badge">2 min</span><div class="num">01</div><h3>Connecter</h3><p>Installez l'extension et reliez les IA que vous utilisez déjà.</p></div>
-    <div class="card reveal"><span class="badge">Auto</span><div class="num">02</div><h3>Fusionner</h3><p>Datasyum importe, trie et dédoublonne ce que chaque IA sait de vous.</p></div>
-    <div class="card reveal"><span class="badge">Partout</span><div class="num">03</div><h3>Utiliser</h3><p>Ouvrez n'importe quelle IA : elle reçoit déjà le bon contexte.</p></div>
-    <div class="card reveal"><span class="badge">À vous</span><div class="num">04</div><h3>Contrôler</h3><p>Relisez, corrigez ou effacez vos souvenirs à tout moment.</p></div>
+    <div class="card reveal"><span class="badge">2 min</span><div class="num">01</div><h3>Connect</h3><p>Install the extension and link the AIs you already use.</p></div>
+    <div class="card reveal"><span class="badge">Auto</span><div class="num">02</div><h3>Merge</h3><p>Datasyum imports, sorts and de-duplicates what each AI knows about you.</p></div>
+    <div class="card reveal"><span class="badge">Everywhere</span><div class="num">03</div><h3>Use</h3><p>Open any AI: it already gets the right context.</p></div>
+    <div class="card reveal"><span class="badge">Yours</span><div class="num">04</div><h3>Control</h3><p>Review, fix or erase your memories at any time.</p></div>
   </div>
 </div></section>
 
 <section class="s final" id="rejoindre"><div class="wrap">
-  <span class="tag">Bêta privée</span>
-  <h2>Arrêtez de vous <em>répéter.</em></h2>
-  <p class="sub" style="margin:0 auto 34px">Rejoignez la liste d'attente et soyez parmi les premiers à réunir toutes vos IA dans une seule mémoire.</p>
-  <form onsubmit="event.preventDefault();this.innerHTML='<p class=sub style=margin:auto>Merci ! Vous êtes sur la liste. ✦</p>'" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-    <input type="email" required placeholder="votre@email.com" style="padding:14px 18px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:15px;min-width:280px;background:var(--card)">
-    <button class="btn btn-dark" type="submit">Rejoindre la bêta →</button>
+  <span class="tag">Private beta</span>
+  <h2>Stop <em>repeating yourself.</em></h2>
+  <p class="sub" style="margin:0 auto 34px">Join the waitlist and be among the first to bring all your AIs into one memory.</p>
+  <form onsubmit="event.preventDefault();this.innerHTML='<p class=sub style=margin:auto>Thanks! You are on the list. ✦</p>'" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <input type="email" required placeholder="you@email.com" style="padding:14px 18px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:15px;min-width:280px;background:var(--card)">
+    <button class="btn btn-dark" type="submit">Join the beta →</button>
   </form>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="f-cta reveal">
-    <h3>Une seule mémoire pour <em>toutes vos IA.</em> Soyez parmi les premiers.</h3>
+    <h3>One memory for <em>all your AIs.</em> Be among the first.</h3>
     <div>
-      <form class="f-news" onsubmit="event.preventDefault();this.outerHTML='<p class=f-note style=font-size:16px;opacity:1>Merci, vous êtes inscrit ✦</p>'">
-        <input type="email" required placeholder="votre@email.com" aria-label="Adresse e-mail">
-        <button type="submit">S'inscrire</button>
+      <form class="f-news" onsubmit="event.preventDefault();this.outerHTML='<p class=f-note style=font-size:16px;opacity:1>Thanks, you are subscribed ✦</p>'">
+        <input type="email" required placeholder="you@email.com" aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p class="f-note">Une lettre par mois : nouveautés, accès bêta, conseils. Désinscription en un clic.</p>
+      <p class="f-note">One email a month: news, beta access, tips. Unsubscribe in one click.</p>
     </div>
   </div>
   <div class="f-top">
     <div class="f-brand">
       <a href="#" class="logo" style="margin:0"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><circle cx="16" cy="16" r="5" fill="#fff"/><circle cx="16" cy="16" r="11" stroke="#fff" stroke-opacity=".55"/><circle cx="16" cy="16" r="15" stroke="#fff" stroke-opacity=".25"/><circle cx="27" cy="16" r="2" fill="#8dbaf0"/><circle cx="7" cy="9" r="1.6" fill="#8dbaf0"/></svg>Datasyum</a>
-      <p>Datasyum réunit ce que ChatGPT, Claude, Gemini et les autres savent de vous, dans un coffre chiffré qui vous appartient.</p>
+      <p>Datasyum brings together what ChatGPT, Claude, Gemini and the others know about you, in an encrypted vault that belongs to you.</p>
       <div class="soc">
         <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2H21l-6.5 7.4L22 22h-6l-4.7-6.1L5.8 22H3l7-8L2 2h6.1l4.2 5.6L18.2 2Zm-1 18h1.6L7 3.9H5.3L17.2 20Z"/></svg></a>
         <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
@@ -469,22 +488,22 @@ footer{position:relative;overflow:hidden;color:#fff;background:linear-gradient(1
         <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.75Z"/></svg></a>
       </div>
     </div>
-    <div><h4>Produit</h4><a href="#vitesse">Fonctionnement</a><a href="#connecteurs">Connecteurs IA</a><a href="#espaces">Recherche</a><a href="#espaces">Profils</a><a href="#espaces">Agents &amp; API <small>Bientôt</small></a><a href="#rejoindre">Extension Chrome</a></div>
-    <div><h4>Ressources</h4><a href="#">Documentation</a><a href="#">Guide de démarrage</a><a href="#">Référence API</a><a href="#">Blog</a><a href="#">Notes de version</a><a href="#">FAQ</a></div>
-    <div><h4>Entreprise</h4><a href="#">À propos</a><a href="#">Feuille de route</a><a href="#">Recrutement <small>On embauche</small></a><a href="#">Presse</a><a href="#">Partenaires</a><a href="#">Contact</a></div>
-    <div><h4>Confiance</h4><a href="#securite">Sécurité</a><a href="#">Confidentialité</a><a href="#">Conditions d'utilisation</a><a href="#">Cookies</a><a href="#">RGPD</a><a href="#">Statut du service</a></div>
+    <div><h4>Product</h4><a href="#vitesse">How it works</a><a href="#connecteurs">AI connectors</a><a href="#espaces">Search</a><a href="#espaces">Profiles</a><a href="#espaces">Agents &amp; API <small>Soon</small></a><a href="#rejoindre">Chrome extension</a></div>
+    <div><h4>Resources</h4><a href="#">Documentation</a><a href="#">Getting started</a><a href="#">API reference</a><a href="#">Blog</a><a href="#">Release notes</a><a href="#">FAQ</a></div>
+    <div><h4>Company</h4><a href="#">About</a><a href="#">Roadmap</a><a href="#">Careers <small>We are hiring</small></a><a href="#">Press</a><a href="#">Partners</a><a href="#">Contact</a></div>
+    <div><h4>Trust</h4><a href="#securite">Security</a><a href="#">Privacy</a><a href="#">Terms of use</a><a href="#">Cookies</a><a href="#">GDPR</a><a href="#">Service status</a></div>
   </div>
   <div class="f-stats">
-    <div class="reveal"><b>6+</b><span>IA connectables</span></div>
-    <div class="reveal"><b>100 %</b><span>Chiffré sur votre appareil</span></div>
-    <div class="reveal"><b>1 clic</b><span>Pour tout effacer</span></div>
-    <div class="reveal"><b>0 €</b><span>Pendant la bêta</span></div>
+    <div class="reveal"><b>6+</b><span>AIs you can connect</span></div>
+    <div class="reveal"><b>100 %</b><span>Encrypted on your device</span></div>
+    <div class="reveal"><b>1 click</b><span>To erase everything</span></div>
+    <div class="reveal"><b>0 €</b><span>During the beta</span></div>
   </div>
   <div class="f-bot">
-    <div class="l"><span>© 2026 Datasyum. Tous droits réservés.</span><span class="status"><i></i>Tous les systèmes fonctionnent</span></div>
-    <div class="r"><a href="#">Français ▾</a><a href="mailto:contact@datasyum.com">contact@datasyum.com</a><a href="#">Retour en haut ↑</a></div>
+    <div class="l"><span>© 2026 Datasyum. All rights reserved.</span><span class="status"><i></i>All systems operational</span></div>
+    <div class="r"><a href="#">English ▾</a><a href="mailto:contact@datasyum.com">contact@datasyum.com</a><a href="#">Back to top ↑</a></div>
   </div>
-  <p class="f-note" style="padding-bottom:20px">Datasyum n'est affilié à aucun des fournisseurs d'IA cités. Les noms appartiennent à leurs propriétaires respectifs.</p>
+  <p class="f-note" style="padding-bottom:20px">Datasyum is not affiliated with any of the AI providers mentioned. Names belong to their respective owners.</p>
 </div>
 <div class="f-word" id="fword" aria-hidden="true"><span style="--i:0">D</span><span style="--i:1">a</span><span style="--i:2">t</span><span style="--i:3">a</span><span style="--i:4">s</span><span style="--i:5">y</span><span style="--i:6">u</span><span style="--i:7">m</span></div>
 </footer>
@@ -511,7 +530,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.reveal,h2.split').forEach(e=>io.observe(e));
 
 /* odomètre : chaque chiffre roule jusqu'à sa valeur */
-function build(el){const txt=(+el.dataset.odo).toLocaleString('fr-FR');el.textContent='';el.classList.add('odo');let k=0;[...txt].forEach(ch=>{if(/\d/.test(ch)){const c=document.createElement('span');c.className='col-d';const st=document.createElement('span');st.style.setProperty('--i',k++);st.innerHTML=Array.from({length:10},(_,d)=>`<b>${d}</b>`).join('');st.dataset.t=ch;c.append(st);el.append(c)}else el.append(ch)})}
+function build(el){const txt=(+el.dataset.odo).toLocaleString('en-US');el.textContent='';el.classList.add('odo');let k=0;[...txt].forEach(ch=>{if(/\d/.test(ch)){const c=document.createElement('span');c.className='col-d';const st=document.createElement('span');st.style.setProperty('--i',k++);st.innerHTML=Array.from({length:10},(_,d)=>`<b>${d}</b>`).join('');st.dataset.t=ch;c.append(st);el.append(c)}else el.append(ch)})}
 function roll(el){$$('.col-d>span',el).forEach(s=>s.style.transform=`translateY(-${s.dataset.t*10}%)`)}
 const oio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>roll(e.target),250);oio.unobserve(e.target)}}),{threshold:.3});
 $$('[data-odo]').forEach(el=>{build(el);oio.observe(el)});
@@ -531,12 +550,12 @@ draw('1S');
 $$('#rng span').forEach(s=>s.onclick=()=>{$$('#rng span').forEach(x=>x.classList.remove('on'));s.classList.add('on');draw(s.textContent)});
 
 /* flux d'activité en direct */
-const feed=$('#feed'),events=[['Souvenir « ton formel au travail » ajouté depuis Claude','à l\'instant'],['Contexte « boutique » envoyé à ChatGPT','à l\'instant'],['2 doublons fusionnés entre Gemini et Mistral','à l\'instant'],['Nouveau projet détecté dans Perplexity','à l\'instant'],['Préférence de langue synchronisée partout','à l\'instant']];let ev=0;
+const feed=$('#feed'),events=[['Memory “formal tone at work” added from Claude','just now'],['“Store” context sent to ChatGPT','just now'],['2 duplicates merged between Gemini and Mistral','just now'],['New project detected in Perplexity','just now'],['Language preference synced everywhere','just now']];let ev=0;
 setInterval(()=>{if(document.hidden)return;const [t,w]=events[ev++%events.length];const d=document.createElement('div');d.className='enter new';d.innerHTML=`<span></span><span></span>`;d.children[0].textContent=t;d.children[1].textContent=w;feed.prepend(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('enter')));$$('div',feed).forEach((x,i)=>{if(i)x.classList.remove('new');if(i>2)x.remove()})},3200);
 
 /* étapes + minuteur + barre */
 const st=$$('#steps div'),tm=$('#tm'),bar=$('#bar');let i=0;
-setInterval(()=>{st.forEach((s,j)=>s.classList.toggle('act',j===i));tm.textContent=(i*0.05).toFixed(2).replace('.',',');bar.style.width=((i+1)/st.length*100)+'%';i=(i+1)%st.length},700);
+setInterval(()=>{st.forEach((s,j)=>s.classList.toggle('act',j===i));tm.textContent=(i*0.05).toFixed(2);bar.style.width=((i+1)/st.length*100)+'%';i=(i+1)%st.length},700);
 
 if(!RM){
 /* tableau de bord : se redresse au défilement, parallaxe du héros */
@@ -624,6 +643,18 @@ size();addEventListener('resize',size);new IntersectionObserver(([e])=>vis=e.isI
 
 /* footer : le grand nom se lève à l'arrivée */
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){e.target.classList.add('in');o.disconnect()}},{threshold:.2}).observe($('#fword'));
+
+/* bouton CA : met l'adresse du contrat ici ; vide = « Coming soon » */
+{
+const CA='';
+const b=$('#ca'),a=$('#caAddr'),tip=$('#caTip');
+if(CA)a.textContent=CA.slice(0,6)+'…'+CA.slice(-4);
+b.addEventListener('click',async()=>{
+  if(!CA){tip.textContent='Launching soon ✦';}
+  else{try{await navigator.clipboard.writeText(CA);tip.textContent='Copied!'}catch(e){tip.textContent=CA}}
+  b.classList.add('done');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('done'),1800);
+});
+}
 
 /* ===== CURSEUR ===== 
    - halo qui suit en douceur
